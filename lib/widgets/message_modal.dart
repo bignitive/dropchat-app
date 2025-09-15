@@ -15,7 +15,7 @@ Future<void> openMessageModal(
     context: context,
     builder:
         (context) => AlertDialog(
-          title: Text(message == null ? "Create Message" : "Edit Message"),
+          title: Text(message == null ? "Create Chat" : "Edit Chat"),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -30,17 +30,42 @@ Future<void> openMessageModal(
                 maxLines: 3,
               ),
               const SizedBox(height: 8),
-              Text("Preview:", style: Theme.of(context).textTheme.bodySmall),
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  border: Border.all(color: Colors.grey.shade300),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: FormattedText(
-                  bodyController.text,
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
+              Text("Preview:", style: Theme.of(context).textTheme.bodyMedium),
+              const SizedBox(height: 4),
+              ValueListenableBuilder<TextEditingValue>(
+                valueListenable: bodyController,
+                builder: (context, value, _) {
+                  return Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 12,
+                      horizontal: 14,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.grey.shade50, // subtle background
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: Colors.grey.shade300, // light, neutral border
+                        width: 1,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.02), // soft depth
+                          blurRadius: 4,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
+                    ),
+                    child: Text(
+                      value.text,
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        fontSize: 14,
+                        height: 1.5,
+                        color: Colors.grey.shade800,
+                      ),
+                    ),
+                  );
+                },
               ),
             ],
           ),
@@ -49,7 +74,7 @@ Future<void> openMessageModal(
               onPressed: () => Navigator.pop(context),
               child: const Text("Cancel"),
             ),
-            ElevatedButton(
+            FilledButton(
               onPressed: () async {
                 final db = await AppDatabase.instance();
                 final now = DateTime.now().toIso8601String();

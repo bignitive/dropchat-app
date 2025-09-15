@@ -48,10 +48,10 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Messages")),
+      appBar: AppBar(title: const Text("Chats")),
       body:
           messages.isEmpty
-              ? const Center(child: Text("No messages yet"))
+              ? const Center(child: Text("No chats yet"))
               : ListView.builder(
                 itemCount: messages.length,
                 itemBuilder: (context, index) {
