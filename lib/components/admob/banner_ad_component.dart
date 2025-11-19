@@ -1,22 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
-import 'dart:io' show Platform;
 
-class ReusableBannerAd extends StatefulWidget {
+class BannerAdComponent extends StatefulWidget {
   final AdSize adSize;
   final String adUnitId;
 
-  const ReusableBannerAd({
+  const BannerAdComponent({
     Key? key,
     required this.adSize,
     required this.adUnitId,
   }) : super(key: key);
 
   @override
-  _ReusableBannerAdState createState() => _ReusableBannerAdState();
+  _BannerAdComponentState createState() => _BannerAdComponentState();
 }
 
-class _ReusableBannerAdState extends State<ReusableBannerAd> {
+class _BannerAdComponentState extends State<BannerAdComponent> {
   BannerAd? _bannerAd;
   bool _isAdLoaded = false;
 

@@ -1,4 +1,4 @@
-import 'package:dropchat/components/reusable_banner_ad.dart';
+import 'package:dropchat/components/admob/banner_ad_component.dart';
 import 'package:dropchat/constants/ad_unit_id.dart';
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
@@ -27,10 +27,7 @@ class BottomFixedBannerAd extends StatelessWidget {
 
         return Align(
           alignment: Alignment.bottomCenter,
-          child: ReusableBannerAd(
-            adSize: adSize,
-            adUnitId: AdUnitId_BannerAdUnit,
-          ),
+          child: BannerAdComponent(adSize: adSize, adUnitId: AdUnitId_BannerAd),
         );
       },
     );

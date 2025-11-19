@@ -1,4 +1,8 @@
+import 'package:dropchat/admob/app_open_ad_wrapper.dart';
+import 'package:dropchat/app_lifecycle_reactor.dart';
 import 'package:dropchat/components/bottom_fixed_banner_ad.dart';
+import 'package:dropchat/components/native_ad_list_wrapper.dart';
+import 'package:dropchat/constants/ad_unit_id.dart';
 import 'package:flutter/material.dart';
 import '../db.dart';
 import '../models/message.dart';
@@ -19,12 +23,20 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   List<Message> messages = [];
   String version = "";
+  late AppLifecycleReactor _appLifecycleReactor;
 
   @override
   void initState() {
     super.initState();
+
     _loadMessages();
     _loadVersion();
+    // _initAppLifecycleReactor();
+  }
+
+  void _initAppLifecycleReactor() {
+    AppOpenAdWrapper appOpenAd = AppOpenAdWrapper(adUnitId: AdUnitId_AppOpen);
+    _appLifecycleReactor = AppLifecycleReactor(appOpenAd: appOpenAd);
   }
 
   Future<void> _loadMessages() async {
@@ -56,9 +68,17 @@ class _HomePageState extends State<HomePage> {
           messages.isEmpty
               ? const Center(child: Text("No chats yet"))
               : ListView.builder(
-                itemCount: messages.length,
+                itemCount: messages.length + (messages.length ~/ 4),
                 itemBuilder: (context, index) {
-                  final msg = messages[index];
+                  // Show ad for every group of 3 items
+                  if ((index + 1) % 5 == 0) {
+                    return NativeAdListWrapper(adUnitId: AdUnitId_Native);
+                  }
+
+                  // Convert display index → real item index
+                  final itemIndex = index - (index ~/ 5);
+                  final msg = messages[itemIndex];
+
                   return MessageCard(
                     message: msg,
                     onEdit:
