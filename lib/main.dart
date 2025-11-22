@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'theme.dart';
 import 'pages/home_page.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -12,6 +13,8 @@ void main() async {
   }
 
   WidgetsFlutterBinding.ensureInitialized();
+  MobileAds.instance.initialize();
+
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
