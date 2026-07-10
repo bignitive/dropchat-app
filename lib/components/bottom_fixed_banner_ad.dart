@@ -10,26 +10,13 @@ class BottomFixedBannerAd extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // We use FutureBuilder since AdSize method is async
-    return FutureBuilder<AdSize?>(
-      future: AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(
-        MediaQuery.sizeOf(parentContext).width.truncate(),
+    // Full-width banner irrespective of orientation.
+    return Align(
+      alignment: Alignment.bottomCenter,
+      child: BannerAdComponent(
+        adSize: const AdSize(width: 320, height: 50),
+        adUnitId: AdUnitId_BannerAd,
       ),
-      builder: (context, snapshot) {
-        if (!snapshot.hasData) {
-          return const SizedBox.shrink(); // or a loader
-        }
-
-        final adSize = snapshot.data;
-        if (adSize == null) {
-          return const SizedBox.shrink(); // Could not get banner size
-        }
-
-        return Align(
-          alignment: Alignment.bottomCenter,
-          child: BannerAdComponent(adSize: adSize, adUnitId: AdUnitId_BannerAd),
-        );
-      },
     );
   }
 }

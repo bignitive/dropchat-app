@@ -1,18 +1,42 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
+
+/// Returns the default system font family per platform
+/// (null → platform default: Roboto on Android, SF Pro on iOS).
+String? _messageFontFamily() {
+  if (Platform.isAndroid) return null; // Roboto
+  if (Platform.isIOS) return null; // San Francisco
+  return null;
+}
+
+/// Returns a copy of [style] with the platform-specific message font applied.
+TextStyle _messageStyle(TextStyle style) {
+  return style.copyWith(fontFamily: _messageFontFamily());
+}
 
 class FormattedText extends StatelessWidget {
   final String text;
   final TextStyle? style;
+  final int? maxLines;
+  final TextOverflow? overflow;
 
-  const FormattedText(this.text, {super.key, this.style});
+  const FormattedText(
+    this.text, {
+    super.key,
+    this.style,
+    this.maxLines,
+    this.overflow,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final spans = _parseText(
-      text,
-      style ?? Theme.of(context).textTheme.bodyMedium!,
+    final base = _messageStyle(style ?? Theme.of(context).textTheme.bodyMedium!);
+    final spans = _parseText(text, base);
+    return RichText(
+      text: TextSpan(children: spans),
+      maxLines: maxLines,
+      overflow: overflow ?? TextOverflow.clip,
     );
-    return RichText(text: TextSpan(children: spans));
   }
 
   List<TextSpan> _parseText(String input, TextStyle baseStyle) {
