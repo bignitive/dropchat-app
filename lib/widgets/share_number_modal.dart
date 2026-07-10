@@ -40,7 +40,6 @@ Future<void> openShareNumberModal(BuildContext context, Message message) async {
         (context) => StatefulBuilder(
           builder: (context, setSheetState) {
             return Padding(
-              // Keep content above the keyboard.
               padding: EdgeInsets.only(
                 bottom: MediaQuery.of(context).viewInsets.bottom,
               ),
@@ -65,7 +64,6 @@ Future<void> openShareNumberModal(BuildContext context, Message message) async {
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // Prefix dropdown
                         SizedBox(
                           width: 130,
                           child: DropdownButtonFormField<String>(
@@ -95,8 +93,6 @@ Future<void> openShareNumberModal(BuildContext context, Message message) async {
                           ),
                         ),
                         const SizedBox(width: 12),
-
-                        // Phone number input
                         Expanded(
                           child: TextField(
                             controller: phoneController,
@@ -112,18 +108,6 @@ Future<void> openShareNumberModal(BuildContext context, Message message) async {
                       ],
                     ),
                     const SizedBox(height: 14),
-
-                    // Select from contacts
-                    // SizedBox(
-                    //   width: double.infinity,
-                    //   child: FilledButton.tonalIcon(
-                    //     onPressed:
-                    //         () => _handleContactsButton(context, setSheetState),
-                    //     icon: const Icon(Icons.contacts_outlined, size: 20),
-                    //     label: const Text("Select from contacts"),
-                    //   ),
-                    // ),
-                    // const SizedBox(height: 24),
 
                     // Actions
                     Row(
@@ -161,7 +145,7 @@ Future<void> openShareNumberModal(BuildContext context, Message message) async {
                                                       .externalApplication,
                                             );
                                           } catch (_) {
-                                            // WhatsApp not installed or URL invalid.
+                                            // WhatsApp not installed.
                                           }
                                           if (context.mounted) {
                                             Navigator.pop(context);
@@ -182,99 +166,4 @@ Future<void> openShareNumberModal(BuildContext context, Message message) async {
           },
         ),
   );
-}
-
-/// Handles the contact button tap – requests permission or shows settings prompt.
-Future<void> _handleContactsButton(
-  BuildContext dialogContext,
-  void Function(void Function()) setSheetState,
-) async {
-  // ── 1. Try to request contacts permission ─────────────────────────────
-  bool permissionGranted = false;
-  bool permissionPermanentlyDenied = false;
-
-  try {
-    if (Platform.isAndroid) {
-      // On Android we'd use a permission handler. Since we don't have a
-      // permission package, we simulate the flow for now.
-      // TODO: Integrate with permission_handler or flutter_contacts.
-      permissionPermanentlyDenied = true;
-    } else if (Platform.isIOS) {
-      // On iOS we'd request CNContactStore access.
-      // TODO: Integrate with permission_handler or flutter_contacts.
-      permissionPermanentlyDenied = true;
-    } else {
-      // Desktop: show placeholder.
-      permissionPermanentlyDenied = true;
-    }
-  } catch (_) {
-    permissionPermanentlyDenied = true;
-  }
-
-  // ── 2. If permanently denied → show settings bottom sheet ────────────
-  if (permissionPermanentlyDenied) {
-    // Dismiss the permission-denied snackbar if any.
-    ScaffoldMessenger.of(dialogContext).hideCurrentSnackBar();
-
-    await showModalBottomSheet(
-      context: dialogContext,
-      useSafeArea: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-      ),
-      builder: (ctx) {
-        return Padding(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // Drag handle (already shown by bottom sheet theme)
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  const Icon(Icons.contacts_outlined, size: 24),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      "Contact permission",
-                      style: Theme.of(ctx).textTheme.titleMedium,
-                    ),
-                  ),
-                  TextButton(
-                    onPressed: () async {
-                      await launchUrl(
-                        Uri.parse('app-settings:'),
-                        mode: LaunchMode.externalApplication,
-                      );
-                    },
-                    child: const Text("Settings"),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        );
-      },
-    );
-    return;
-  }
-
-  // ── 3. Permission granted → open contact picker (placeholder) ────────
-  if (permissionGranted) {
-    // TODO: Use flutter_contacts to query and pick a contact.
-    showDialog(
-      context: dialogContext,
-      builder:
-          (ctx) => AlertDialog(
-            title: const Text("Select contact"),
-            content: const Text("Contact picker coming soon."),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(ctx),
-                child: const Text("OK"),
-              ),
-            ],
-          ),
-    );
-  }
 }

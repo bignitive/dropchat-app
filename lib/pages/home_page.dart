@@ -10,6 +10,7 @@ import '../widgets/message_card.dart';
 import '../widgets/message_modal.dart';
 import '../widgets/share_number_modal.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import '../widgets/skeleton_card.dart';
 
 /// Paints a dashed rounded rectangle border.
 class _DashedBorderPainter extends CustomPainter {
@@ -292,7 +293,10 @@ class _HomePageState extends State<HomePage> {
         ),
         body:
             !_loaded
-                ? const Center(child: CircularProgressIndicator())
+                ? Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: buildSkeletonList(),
+                  )
                 : messages.isEmpty
                 ? _buildEmptyState(context)
                 : _buildList(context),
