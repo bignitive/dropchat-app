@@ -1,0 +1,161 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "DropChat",
+  "navMessages": "Messages",
+  "navNumbers": "Numbers",
+
+  "commonCancel": "Cancel",
+  "commonDelete": "Delete",
+  "commonSave": "Save",
+  "commonDone": "Done",
+  "commonClose": "Close",
+  "commonRetry": "Retry",
+  "commonSelect": "Select",
+  "commonSettings": "Settings",
+  "commonOpenSettings": "Open settings",
+  "commonNever": "Never",
+  "commonUnknown": "Unknown",
+
+  "msgTitle": "Messages",
+  "msgCountSaved": "{count, plural, =0{No messages} =1{1 saved} other{{count} saved}}",
+  "@msgCountSaved": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "msgEmptyHint": "No messages yet — tap to write your first one",
+  "msgNewFab": "New message",
+  "msgResend": "Resend",
+  "msgEdit": "Edit",
+  "msgDelete": "Delete",
+  "msgNeverSent": "Not sent yet",
+  "msgSentTo": "Sent to {name}",
+  "@msgSentTo": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "msgSelectedCount": "{count} selected",
+  "@msgSelectedCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "msgDeleteConfirmTitle": "{count, plural, =1{Delete this message?} other{Delete {count} messages?}}",
+  "@msgDeleteConfirmTitle": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "msgDeleteConfirmBody": "{count, plural, =1{This message and its send history will be permanently deleted.} other{These {count} messages and their send history will be permanently deleted.}}",
+  "@msgDeleteConfirmBody": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "msgDeleted": "{count, plural, =1{Message deleted} other{{count} messages deleted}}",
+  "@msgDeleted": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+
+  "editorTitleNew": "New message",
+  "editorTitleEdit": "Edit message",
+  "editorLabelHint": "Label",
+  "editorDefaultLabel": "Message {date}",
+  "@editorDefaultLabel": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "editorBodyHint": "Write your message…",
+  "editorPreview": "Preview",
+  "editorPreviewEmpty": "Your message will appear here",
+  "editorSend": "Send",
+  "editorSaveOnly": "Save without sending",
+  "editorSaved": "Message saved",
+  "editorSelectFormatHint": "Select text to view text formatting options",
+
+  "fmtBold": "Bold",
+  "fmtItalic": "Italic",
+  "fmtStrike": "Strikethrough",
+  "fmtMono": "Monospace",
+
+  "numTitle": "Numbers",
+  "numCountSaved": "{count, plural, =0{No numbers} =1{1 number} other{{count} numbers}}",
+  "@numCountSaved": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "numEmptyHint": "Numbers you send to will appear here",
+  "numFieldLabel": "Phone number",
+  "numFieldHint": "812 3456 7890",
+  "numCountryCode": "Code",
+  "numLabelDialogTitle": "Set Label",
+  "numLabelDialogHint": "e.g. Mum, Work, Landlord",
+  "numLabelCleared": "Label removed",
+  "numUnlabelled": "No label",
+  "numSendCount": "{count, plural, =0{Never sent} =1{Sent once} other{Sent {count} times}}",
+  "@numSendCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "numLastSent": "Last sent {date}",
+  "@numLastSent": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "numDeleteConfirmTitle": "Delete this number?",
+  "numDeleteConfirmBody": "The number and its send history will be removed. Your saved messages are kept.",
+  "numDeleted": "Number deleted",
+  "numDetailHistory": "Send history",
+  "numDetailEmpty": "Nothing has been sent to this number yet",
+  "numDetailEdited": "Message edited since this was sent",
+  "numDetailFailed": "Failed to open",
+  "numNewMessage": "New message to this number",
+
+  "sendInvalidNumber": "Enter a valid phone number",
+  "sendEmptyBody": "Write a message first",
+  "sendOpenedInWhatsapp": "Opened in WhatsApp",
+  "sendNoWhatsappTitle": "Couldn't open WhatsApp",
+  "sendNoWhatsappBody": "WhatsApp doesn't seem to be installed. Your message has been saved, so nothing is lost.",
+  "sendCopyMessage": "Copy message",
+  "sendGetWhatsapp": "Get WhatsApp",
+  "sendCopied": "Message copied",
+
+  "resendTitle": "Send again",
+  "resendToLast": "Send to {name}",
+  "@resendToLast": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "resendToNew": "Send to a different number",
+
+  "settingsTitle": "Settings",
+  "settingsAppearance": "Appearance",
+  "settingsGeneral": "General",
+  "settingsPrivacy": "Privacy",
+  "settingsTheme": "Theme",
+  "settingsLanguage": "Language",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeSystemSubtitle": "System",
+  "langSystem": "System default",
+  "langEn": "English",
+  "langId": "Bahasa Indonesia",
+  "settingsContactsSync": "Sync labels with contacts",
+  "settingsContactsSyncSubtitle": "Name saved numbers using your address book",
+  "settingsContactsSyncNow": "Sync now",
+  "settingsContactsSynced": "{count, plural, =0{No labels to update} =1{1 label updated} other{{count} labels updated}}",
+  "@settingsContactsSynced": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "settingsPrivacyOptions": "Privacy options",
+  "settingsPrivacyOptionsSubtitle": "Manage your ad consent choices",
+
+  "contactsDisclosureTitle": "Use your contacts?",
+  "contactsDisclosureBody": "DropChat can read your contacts to automatically label the numbers you save, and save new numbers back to your address book.\n\nContact data is only used on this device. It is never uploaded, shared, or sent anywhere.",
+  "contactsDisclosureAllow": "Continue",
+  "contactsDisclosureDeny": "Not now",
+  "contactsDeniedTitle": "Contacts permission needed",
+  "contactsDeniedBody": "DropChat needs contacts access to label numbers. You can grant it in your device settings.",
+  "contactsSaveToContacts": "Save to contacts",
+  "contactsSavedToContacts": "Saved to contacts",
+  "contactsSaveFailed": "Couldn't save to contacts",
+  "contactsLinkedTo": "Linked to {name}",
+  "@contactsLinkedTo": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+
+  "exitTitle": "Exit",
+  "exitBody": "Are you sure want to exit?",
+  "exitConfirm": "Exit",
+
+  "footerFrom": "from",
+  "adLabel": "Ad"
+}

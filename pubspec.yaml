@@ -16,10 +16,10 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.4+7
+version: 1.1.0+8
 
 environment:
-  sdk: ^3.7.2
+  sdk: ^3.12.0
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -30,16 +30,25 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  sqflite: ^2.3.0
-  sqflite_common_ffi: ^2.3.0
-  path: ^1.8.3
-  share_plus: ^10.0.0
-  url_launcher: ^6.2.6
-  intl: ^0.19.0
-  package_info_plus: ^8.0.0
-  animated_splash_screen: ^1.3.0 
-  page_transition: ^2.2.1
-  google_mobile_ads: ^5.1.0
+  flutter_localizations:
+    sdk: flutter
+
+  # Storage
+  sqflite: ^2.4.2
+  sqflite_common_ffi: ^2.3.6
+  path: ^1.9.1
+  shared_preferences: ^2.5.5
+
+  # Platform integration
+  url_launcher: ^6.3.2
+  package_info_plus: ^8.3.1
+  # Ships its own permission API, so no permission_handler is needed.
+  flutter_contacts: ^2.3.1
+
+  # `any` is required: flutter_localizations pins intl on this SDK.
+  intl: any
+
+  google_mobile_ads: ^9.0.0
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -69,6 +78,9 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
+  # Generates AppL10n from the .arb files in lib/l10n (see l10n.yaml).
+  generate: true
 
   # To add assets to your application, add an assets section, like this:
   assets:

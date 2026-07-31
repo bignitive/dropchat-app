@@ -6,11 +6,13 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.gms.ads.nativead.NativeAdView
-import io.flutter.plugins.googlemobileads.GoogleMobileAdsPlugin
+// google_mobile_ads 9 promoted NativeAdFactory from a nested interface on
+// GoogleMobileAdsPlugin to a top-level type in the same package.
+import io.flutter.plugins.googlemobileads.NativeAdFactory
 
 class NativeAdFactoryExample(
     private val inflater: LayoutInflater
-) : GoogleMobileAdsPlugin.NativeAdFactory {
+) : NativeAdFactory {
 
     override fun createNativeAd(
         nativeAd: NativeAd,

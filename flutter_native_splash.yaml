@@ -1,6 +1,11 @@
+# Must stay in step with SplashPage and AppSemantics.splashBackground in
+# lib/theme.dart. The native splash renders before Flutter starts, so any
+# mismatch shows up as a colour flash on launch.
 flutter_native_splash:
-  color: "#FFFFFF"          # background color
-  image: assets/icon/icon.png    # centered logo
+  color: "#3DC579"               # AppColors.primary
+  color_dark: "#000000"
+  image: assets/icon/foreground.png
+  image_dark: assets/icon/foreground.png
   android: true
   ios: true
   web: false
@@ -57,6 +62,11 @@ flutter_native_splash:
   # Please visit https://developer.android.com/guide/topics/ui/splash-screen
   # Following are specific parameters for Android 12+.
   android_12:
+    color: "#3DC579"
+    color_dark: "#000000"
+    image: assets/icon/foreground.png
+    image_dark: assets/icon/foreground.png
+
     # The image parameter sets the splash screen icon image.  If this parameter is not specified,
     # the app's launcher icon will be used instead.
     # Please note that the splash screen will be clipped to a circle on the center of the screen.

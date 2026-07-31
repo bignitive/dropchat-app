@@ -1,20 +1,16 @@
-import 'dart:async';
-
-import 'package:dropchat/admob/consent_manager.dart';
 import 'package:flutter/material.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:flutter/services.dart';
 
-import 'home_page.dart';
+import '../ads/ad_service.dart';
+import '../routes.dart';
+import '../theme.dart';
+import '../widgets/app_footer.dart';
 
-/// Splash screen shown at app start.
+/// Brand screen shown at launch.
 ///
-/// - Center: the brand logo (square app icon from `assets/icon/icon.png`)
-///           with fade + scale animation.
-/// - Bottom: "from" label + organization logo (`assets/images/org_logo.png`).
-///
-/// While visible, it performs the real startup work (UMP consent gathering
-/// and Mobile Ads SDK initialization) plus a minimum dummy loading delay so
-/// the branding is always visible for a moment.
+/// Runs the real startup work — UMP consent then Mobile Ads init — alongside a
+/// minimum display time, so the branding is always visible for a beat and the
+/// app never waits longer than it has to.
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
 
@@ -24,7 +20,7 @@ class SplashPage extends StatefulWidget {
 
 class _SplashPageState extends State<SplashPage>
     with SingleTickerProviderStateMixin {
-  static const _minimumSplashDuration = Duration(milliseconds: 2500);
+  static const _minimumSplashDuration = Duration(milliseconds: 2000);
 
   late final AnimationController _controller;
   late final Animation<double> _fadeIn;
@@ -49,44 +45,15 @@ class _SplashPageState extends State<SplashPage>
   }
 
   Future<void> _startLoading() async {
-    // Run real initialization and the dummy minimum delay in parallel.
     await Future.wait([
-      _initializeAds(),
-      Future.delayed(_minimumSplashDuration),
+      // Never throws and is internally time-boxed, so a slow consent form
+      // cannot strand the user on the splash.
+      AdService.instance.initialize(),
+      Future<void>.delayed(_minimumSplashDuration),
     ]);
 
     if (!mounted) return;
-
-    Navigator.of(context).pushReplacement(
-      PageRouteBuilder(
-        pageBuilder: (_, __, ___) => const HomePage(),
-        transitionsBuilder:
-            (_, animation, __, child) =>
-                FadeTransition(opacity: animation, child: child),
-        transitionDuration: const Duration(milliseconds: 400),
-      ),
-    );
-  }
-
-  Future<void> _initializeAds() async {
-    try {
-      final consentManager = ConsentManager();
-
-      // STEP 1 — Gather consent.
-      final completer = Completer<void>();
-      consentManager.gatherConsent((formError) {
-        if (!completer.isCompleted) completer.complete();
-      });
-      await completer.future;
-
-      // STEP 2 — Only initialize ads after consent is allowed.
-      final canRequestAds = await consentManager.canRequestAds();
-      if (canRequestAds) {
-        await MobileAds.instance.initialize();
-      }
-    } catch (_) {
-      // Never block app startup because of ad initialization issues.
-    }
+    Navigator.of(context).pushReplacementNamed(AppRoutes.home);
   }
 
   @override
@@ -97,77 +64,50 @@ class _SplashPageState extends State<SplashPage>
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    // Brand green in light, black in dark. Both are dark enough that the
+    // status bar icons must be light in either case.
+    final background = context.semantics.splashBackground;
 
-    return Scaffold(
-      backgroundColor: colorScheme.surface,
-      body: SafeArea(
-        child: Column(
-          children: [
-            // Centered brand logo (square app icon).
-            Expanded(
-              child: Center(
-                child: FadeTransition(
-                  opacity: _fadeIn,
-                  child: ScaleTransition(
-                    scale: _scaleIn,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(28),
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light.copyWith(
+        statusBarColor: Colors.transparent,
+        systemNavigationBarColor: background,
+      ),
+      child: Scaffold(
+        backgroundColor: background,
+        body: SafeArea(
+          child: Column(
+            children: [
+              Expanded(
+                child: Center(
+                  child: FadeTransition(
+                    opacity: _fadeIn,
+                    child: ScaleTransition(
+                      scale: _scaleIn,
                       child: Image.asset(
-                        'assets/icon/icon.png',
-                        width: 120,
-                        height: 120,
-                        fit: BoxFit.cover,
-                        errorBuilder:
-                            (_, __, ___) => Icon(
-                              Icons.chat_bubble_rounded,
-                              size: 96,
-                              color: colorScheme.primary,
-                            ),
+                        'assets/icon/foreground.png',
+                        width: 240,
+                        height: 240,
+                        fit: BoxFit.contain,
+                        errorBuilder: (_, _, _) => const Icon(
+                          Icons.chat_bubble_rounded,
+                          size: 144,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                   ),
                 ),
               ),
-            ),
-
-            // Bottom branding: organization logo (landscape + text).
-            FadeTransition(
-              opacity: _fadeIn,
-              child: Padding(
-                padding: const EdgeInsets.only(bottom: 32),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      'from',
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
-                        letterSpacing: 0.4,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Image.asset(
-                      'assets/images/org_logo.png',
-                      height: 32,
-                      fit: BoxFit.contain,
-                      errorBuilder:
-                          (_, __, ___) => Text(
-                            'YOUR BRAND',
-                            style: Theme.of(
-                              context,
-                            ).textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 1.2,
-                              color: colorScheme.onSurface,
-                            ),
-                          ),
-                    ),
-                  ],
+              FadeTransition(
+                opacity: _fadeIn,
+                child: const AppFooter(
+                  onColoredBackground: true,
+                  padding: EdgeInsets.only(bottom: 28),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

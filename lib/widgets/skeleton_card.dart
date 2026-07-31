@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// A skeleton placeholder that mimics a [MessageCard] during loading.
-/// Uses a pulsing opacity animation for a shimmer-like effect.
+/// A pulsing placeholder card shown while a list loads.
 class SkeletonCard extends StatefulWidget {
   const SkeletonCard({super.key});
 
@@ -32,18 +31,29 @@ class _SkeletonCardState extends State<SkeletonCard>
 
   @override
   Widget build(BuildContext context) {
-    final Color baseColor = Colors.grey.shade200;
+    final cs = Theme.of(context).colorScheme;
+    // Derived from the scheme rather than a fixed grey, which was invisible
+    // against the dark theme's surfaces.
+    final baseColor = cs.onSurface.withValues(alpha: 0.08);
+
+    Widget bar({required double height, double? width, double radius = 6}) =>
+        Container(
+          height: height,
+          width: width ?? double.infinity,
+          decoration: BoxDecoration(
+            color: baseColor,
+            borderRadius: BorderRadius.circular(radius),
+          ),
+        );
 
     return FadeTransition(
       opacity: _pulse,
       child: Card(
-        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Avatar circle skeleton
               Container(
                 width: 44,
                 height: 44,
@@ -53,49 +63,20 @@ class _SkeletonCardState extends State<SkeletonCard>
                 ),
               ),
               const SizedBox(width: 12),
-              // Title + body skeleton
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(
-                      height: 14,
-                      width: 140,
-                      decoration: BoxDecoration(
-                        color: baseColor,
-                        borderRadius: BorderRadius.circular(7),
-                      ),
-                    ),
+                    bar(height: 14, width: 140, radius: 7),
                     const SizedBox(height: 10),
-                    Container(
-                      height: 12,
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        color: baseColor,
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                    ),
+                    bar(height: 12),
                     const SizedBox(height: 6),
-                    Container(
-                      height: 12,
-                      width: 180,
-                      decoration: BoxDecoration(
-                        color: baseColor,
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                    ),
+                    bar(height: 12, width: 180),
                   ],
                 ),
               ),
               const SizedBox(width: 8),
-              Container(
-                width: 22,
-                height: 22,
-                decoration: BoxDecoration(
-                  color: baseColor,
-                  borderRadius: BorderRadius.circular(4),
-                ),
-              ),
+              bar(height: 22, width: 22, radius: 4),
             ],
           ),
         ),
@@ -104,12 +85,19 @@ class _SkeletonCardState extends State<SkeletonCard>
   }
 }
 
-/// Returns a non-scrollable list of skeleton cards for loading state.
-Widget buildSkeletonList() {
-  return ListView.builder(
-    physics: const NeverScrollableScrollPhysics(),
-    shrinkWrap: true,
-    itemCount: 6,
-    itemBuilder: (_, __) => const SkeletonCard(),
-  );
+/// A non-scrollable column of skeleton cards, used as a list's loading state.
+class SkeletonList extends StatelessWidget {
+  const SkeletonList({super.key, this.itemCount = 6});
+
+  final int itemCount;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      physics: const NeverScrollableScrollPhysics(),
+      shrinkWrap: true,
+      itemCount: itemCount,
+      itemBuilder: (_, _) => const SkeletonCard(),
+    );
+  }
 }

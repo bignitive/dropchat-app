@@ -1,39 +1,68 @@
-import 'package:dropchat/config/flavor_config.dart';
-import 'package:flutter/material.dart';
-import 'theme.dart';
-import 'pages/splash_page.dart';
-import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'dart:io';
+
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+import 'config/app_info.dart';
+import 'config/app_preferences.dart';
+import 'config/flavor_config.dart';
+import 'config/locale_manager.dart';
+import 'config/theme_manager.dart';
+import 'l10n/generated/app_localizations.dart';
+import 'routes.dart';
+import 'theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Initialize DB factory for desktop platforms.
   if (!Platform.isAndroid && !Platform.isIOS) {
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
   }
 
-  // Lock orientation to portrait.
+  // Loaded before the first frame so the app opens in the theme and language
+  // the user last chose, with no flash of the wrong appearance.
+  await AppPreferences.init();
+  themeManager.hydrate();
+  localeManager.hydrate();
+  await AppInfo.load();
+
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
 
-  runApp(const MyApp());
+  runApp(const DropChatApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class DropChatApp extends StatelessWidget {
+  const DropChatApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: AppConfig.isDev ? 'DropChat Dev' : 'DropChat',
-      debugShowCheckedModeBanner: false,
-      theme: appTheme,
-      home: const SplashPage(),
+    return ListenableBuilder(
+      listenable: Listenable.merge([themeManager, localeManager]),
+      builder: (context, _) {
+        return MaterialApp(
+          title: AppConfig.isDev ? 'DropChat Dev' : 'DropChat',
+          debugShowCheckedModeBanner: false,
+          theme: lightTheme,
+          darkTheme: darkTheme,
+          themeMode: themeManager.mode,
+          locale: localeManager.locale,
+          localizationsDelegates: const [
+            AppL10n.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: AppL10n.supportedLocales,
+          initialRoute: AppRoutes.splash,
+          onGenerateRoute: AppRoutes.onGenerateRoute,
+        );
+      },
     );
   }
 }
