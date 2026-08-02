@@ -24,10 +24,9 @@ class AppFooter extends StatelessWidget {
     final l10n = AppL10n.of(context);
     final onDark = onColoredBackground || theme.brightness == Brightness.dark;
 
-    final foreground =
-        onColoredBackground
-            ? Colors.white.withValues(alpha: 0.85)
-            : theme.colorScheme.onSurfaceVariant;
+    final foreground = onColoredBackground
+        ? Colors.white.withValues(alpha: 0.85)
+        : theme.colorScheme.onSurfaceVariant;
 
     return Padding(
       padding: padding,
@@ -38,14 +37,6 @@ class AppFooter extends StatelessWidget {
             AppInfo.versionLabel,
             style: theme.textTheme.bodySmall?.copyWith(color: foreground),
           ),
-          const SizedBox(height: 10),
-          Text(
-            l10n.footerFrom,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: foreground.withValues(alpha: 0.8),
-              letterSpacing: 0.4,
-            ),
-          ),
           const SizedBox(height: 6),
           Image.asset(
             onDark
@@ -53,14 +44,13 @@ class AppFooter extends StatelessWidget {
                 : 'assets/images/bignitive_logo_long.png',
             height: 22,
             fit: BoxFit.contain,
-            errorBuilder:
-                (_, _, _) => Text(
-                  'bignitive',
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    color: foreground,
-                    letterSpacing: 1.2,
-                  ),
-                ),
+            errorBuilder: (_, _, _) => Text(
+              'bignitive',
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: foreground,
+                letterSpacing: 1.2,
+              ),
+            ),
           ),
         ],
       ),

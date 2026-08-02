@@ -403,8 +403,5 @@ class AppL10nEn extends AppL10n {
   String get exitConfirm => 'Exit';
 
   @override
-  String get footerFrom => 'from';
-
-  @override
   String get adLabel => 'Ad';
 }

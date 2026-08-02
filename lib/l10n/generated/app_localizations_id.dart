@@ -402,8 +402,5 @@ class AppL10nId extends AppL10n {
   String get exitConfirm => 'Keluar';
 
   @override
-  String get footerFrom => 'dari';
-
-  @override
   String get adLabel => 'Iklan';
 }

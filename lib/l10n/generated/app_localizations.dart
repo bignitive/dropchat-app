@@ -727,12 +727,6 @@ abstract class AppL10n {
   /// **'Exit'**
   String get exitConfirm;
 
-  /// No description provided for @footerFrom.
-  ///
-  /// In en, this message translates to:
-  /// **'from'**
-  String get footerFrom;
-
   /// No description provided for @adLabel.
   ///
   /// In en, this message translates to:
