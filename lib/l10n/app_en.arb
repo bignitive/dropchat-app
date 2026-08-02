@@ -138,6 +138,24 @@
   "settingsPrivacyOptions": "Privacy options",
   "settingsPrivacyOptionsSubtitle": "Manage your ad consent choices",
 
+  "settingsAbout": "About",
+  "settingsRateUs": "Rate Us",
+  "settingsRateUsSubtitle": "Help us improve by rating our app",
+  "settingsFeedback": "Send Us Feedback",
+  "settingsFeedbackSubtitle": "Send us your suggestions and feedback",
+  "feedbackEmailSubject": "Feedback for {appName}",
+  "@feedbackEmailSubject": {
+    "placeholders": { "appName": { "type": "String" } }
+  },
+  "feedbackEmailBody": "Hello,\n\nI would like to share some feedback about {appName}:\n\n",
+  "@feedbackEmailBody": {
+    "placeholders": { "appName": { "type": "String" } }
+  },
+  "couldNotOpen": "Could not open {target}",
+  "@couldNotOpen": {
+    "placeholders": { "target": { "type": "String" } }
+  },
+
   "contactsDisclosureTitle": "Use your contacts?",
   "contactsDisclosureBody": "DropChat can read your contacts to automatically label the numbers you save, and save new numbers back to your address book.\n\nContact data is only used on this device. It is never uploaded, shared, or sent anywhere.",
   "contactsDisclosureAllow": "Continue",

@@ -649,6 +649,54 @@ abstract class AppL10n {
   /// **'Manage your ad consent choices'**
   String get settingsPrivacyOptionsSubtitle;
 
+  /// No description provided for @settingsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsAbout;
+
+  /// No description provided for @settingsRateUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate Us'**
+  String get settingsRateUs;
+
+  /// No description provided for @settingsRateUsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help us improve by rating our app'**
+  String get settingsRateUsSubtitle;
+
+  /// No description provided for @settingsFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Us Feedback'**
+  String get settingsFeedback;
+
+  /// No description provided for @settingsFeedbackSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send us your suggestions and feedback'**
+  String get settingsFeedbackSubtitle;
+
+  /// No description provided for @feedbackEmailSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback for {appName}'**
+  String feedbackEmailSubject(String appName);
+
+  /// No description provided for @feedbackEmailBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello,\n\nI would like to share some feedback about {appName}:\n\n'**
+  String feedbackEmailBody(String appName);
+
+  /// No description provided for @couldNotOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open {target}'**
+  String couldNotOpen(String target);
+
   /// No description provided for @contactsDisclosureTitle.
   ///
   /// In en, this message translates to:
@@ -726,6 +774,12 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Exit'**
   String get exitConfirm;
+
+  /// No description provided for @footerFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'from'**
+  String get footerFrom;
 
   /// No description provided for @adLabel.
   ///

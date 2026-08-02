@@ -65,8 +65,7 @@ class AppL10nId extends AppL10n {
   }
 
   @override
-  String get msgEmptyHint =>
-      'Belum ada pesan — ketuk untuk menulis yang pertama';
+  String get msgEmptyHint => 'Belum ada pesan — ketuk untuk membuat baru';
 
   @override
   String get msgNewFab => 'Pesan baru';
@@ -359,6 +358,36 @@ class AppL10nId extends AppL10n {
       'Kelola pilihan persetujuan iklan Anda';
 
   @override
+  String get settingsAbout => 'Tentang';
+
+  @override
+  String get settingsRateUs => 'Beri Rating';
+
+  @override
+  String get settingsRateUsSubtitle => 'Bantu kami dengan rating aplikasi ini';
+
+  @override
+  String get settingsFeedback => 'Kirim Masukan';
+
+  @override
+  String get settingsFeedbackSubtitle => 'Kirimkan saran dan masukan';
+
+  @override
+  String feedbackEmailSubject(String appName) {
+    return 'Masukan untuk $appName';
+  }
+
+  @override
+  String feedbackEmailBody(String appName) {
+    return 'Halo,\n\nSaya ingin memberikan beberapa masukan tentang $appName:\n\n';
+  }
+
+  @override
+  String couldNotOpen(String target) {
+    return 'Tidak dapat membuka $target';
+  }
+
+  @override
   String get contactsDisclosureTitle => 'Gunakan kontak Anda?';
 
   @override
@@ -400,6 +429,9 @@ class AppL10nId extends AppL10n {
 
   @override
   String get exitConfirm => 'Keluar';
+
+  @override
+  String get footerFrom => 'dari';
 
   @override
   String get adLabel => 'Iklan';

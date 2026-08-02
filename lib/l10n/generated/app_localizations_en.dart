@@ -360,6 +360,37 @@ class AppL10nEn extends AppL10n {
   String get settingsPrivacyOptionsSubtitle => 'Manage your ad consent choices';
 
   @override
+  String get settingsAbout => 'About';
+
+  @override
+  String get settingsRateUs => 'Rate Us';
+
+  @override
+  String get settingsRateUsSubtitle => 'Help us improve by rating our app';
+
+  @override
+  String get settingsFeedback => 'Send Us Feedback';
+
+  @override
+  String get settingsFeedbackSubtitle =>
+      'Send us your suggestions and feedback';
+
+  @override
+  String feedbackEmailSubject(String appName) {
+    return 'Feedback for $appName';
+  }
+
+  @override
+  String feedbackEmailBody(String appName) {
+    return 'Hello,\n\nI would like to share some feedback about $appName:\n\n';
+  }
+
+  @override
+  String couldNotOpen(String target) {
+    return 'Could not open $target';
+  }
+
+  @override
   String get contactsDisclosureTitle => 'Use your contacts?';
 
   @override
@@ -401,6 +432,9 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get exitConfirm => 'Exit';
+
+  @override
+  String get footerFrom => 'from';
 
   @override
   String get adLabel => 'Ad';

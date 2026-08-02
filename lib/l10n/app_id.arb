@@ -19,7 +19,7 @@
 
   "msgTitle": "Pesan",
   "msgCountSaved": "{count, plural, =0{Belum ada pesan} other{{count} tersimpan}}",
-  "msgEmptyHint": "Belum ada pesan — ketuk untuk menulis yang pertama",
+  "msgEmptyHint": "Belum ada pesan — ketuk untuk membuat baru",
   "msgNewFab": "Pesan baru",
   "msgResend": "Kirim ulang",
   "msgEdit": "Ubah",
@@ -101,6 +101,15 @@
   "settingsContactsSynced": "{count, plural, =0{Tidak ada label yang diperbarui} other{{count} label diperbarui}}",
   "settingsPrivacyOptions": "Opsi privasi",
   "settingsPrivacyOptionsSubtitle": "Kelola pilihan persetujuan iklan Anda",
+
+  "settingsAbout": "Tentang",
+  "settingsRateUs": "Beri Rating",
+  "settingsRateUsSubtitle": "Bantu kami dengan rating aplikasi ini",
+  "settingsFeedback": "Kirim Masukan",
+  "settingsFeedbackSubtitle": "Kirimkan saran dan masukan",
+  "feedbackEmailSubject": "Masukan untuk {appName}",
+  "feedbackEmailBody": "Halo,\n\nSaya ingin memberikan beberapa masukan tentang {appName}:\n\n",
+  "couldNotOpen": "Tidak dapat membuka {target}",
 
   "contactsDisclosureTitle": "Gunakan kontak Anda?",
   "contactsDisclosureBody": "DropChat dapat membaca kontak Anda untuk memberi label otomatis pada nomor yang Anda simpan, dan menyimpan nomor baru ke buku kontak Anda.\n\nData kontak hanya digunakan di perangkat ini. Data tersebut tidak pernah diunggah, dibagikan, atau dikirim ke mana pun.",

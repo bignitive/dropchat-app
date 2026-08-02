@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../ads/ad_policy.dart';
 import '../ads/ad_service.dart';
 import '../ads/native_ad_widget.dart';
+import '../config/app_info.dart';
 import '../config/app_preferences.dart';
 import '../config/flavor_config.dart';
 import '../config/locale_manager.dart';
@@ -19,6 +21,15 @@ class SettingsPage extends StatefulWidget {
 }
 
 class _SettingsPageState extends State<SettingsPage> {
+  // DropChat's own published listing (the prod flavor's applicationId — see
+  // AppConfig.flavorForPackage), not a per-project placeholder.
+  static const _storeUrl =
+      'https://play.google.com/store/apps/details?id=com.bignitive.dropchat';
+
+  // Publisher support inbox, not the app's own — same address used for the
+  // contacts-permission trail and the privacy policy contact.
+  static const _supportEmail = 'business.bignitive@gmail.com';
+
   bool _contactsSync = AppPreferences.contactsSync;
   bool _syncing = false;
   bool _privacyOptionsRequired = false;
@@ -133,6 +144,55 @@ class _SettingsPageState extends State<SettingsPage> {
       ..showSnackBar(
         SnackBar(content: Text(l10n.settingsContactsSynced(updated))),
       );
+  }
+
+  /// Opens [uri], reporting failure once via a snackbar rather than assuming
+  /// success.
+  Future<void> _launch(Uri uri, {LaunchMode? mode}) async {
+    final l10n = AppL10n.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    // Handing off to another app — do not greet the user with an app-open ad
+    // when they come back.
+    AdService.instance.suppressNextAppOpen();
+
+    final launched = await launchUrl(
+      uri,
+      mode: mode ?? LaunchMode.platformDefault,
+    ).catchError((_) => false);
+
+    if (!launched && mounted) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.couldNotOpen(uri.toString()))),
+      );
+    }
+  }
+
+  void _rateUs() {
+    _launch(Uri.parse(_storeUrl), mode: LaunchMode.externalApplication);
+  }
+
+  void _sendFeedback() {
+    final l10n = AppL10n.of(context);
+    final uri = Uri(
+      scheme: 'mailto',
+      path: _supportEmail,
+      query: _encodeQuery({
+        'subject': l10n.feedbackEmailSubject(AppInfo.appName),
+        'body': l10n.feedbackEmailBody(AppInfo.appName),
+      }),
+    );
+    _launch(uri);
+  }
+
+  /// `Uri(queryParameters:)` encodes spaces as `+`, which most mail clients
+  /// render literally in the body. Percent-encoding everything avoids that.
+  static String _encodeQuery(Map<String, String> params) {
+    return params.entries
+        .map(
+          (e) =>
+              '${Uri.encodeComponent(e.key)}=${Uri.encodeComponent(e.value)}',
+        )
+        .join('&');
   }
 
   @override
@@ -290,6 +350,29 @@ class _SettingsPageState extends State<SettingsPage> {
             ),
           ),
         ],
+
+        _SectionLabel(l10n.settingsAbout),
+        Card(
+          child: Column(
+            children: [
+              ListTile(
+                leading: const Icon(Icons.star_outline_rounded),
+                title: Text(l10n.settingsRateUs),
+                subtitle: Text(l10n.settingsRateUsSubtitle),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: _rateUs,
+              ),
+              const Divider(indent: 16, endIndent: 16),
+              ListTile(
+                leading: const Icon(Icons.feedback_outlined),
+                title: Text(l10n.settingsFeedback),
+                subtitle: Text(l10n.settingsFeedbackSubtitle),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: _sendFeedback,
+              ),
+            ],
+          ),
+        ),
       ],
     );
   }

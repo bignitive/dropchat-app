@@ -6,7 +6,7 @@
       "request": "launch",
       "type": "dart",
       "program": "lib/main.dart",
-      "args": ["--dart-define=FLAVOR=dev"]
+      "args": ["--flavor", "dev"]
     },
     {
       "name": "dropchat (dev • profile)",
@@ -14,22 +14,22 @@
       "type": "dart",
       "flutterMode": "profile",
       "program": "lib/main.dart",
-      "args": ["--dart-define=FLAVOR=dev"]
+      "args": ["--flavor", "dev"]
     },
     {
-      "name": "dropchat (main)",
+      "name": "dropchat (prod)",
       "request": "launch",
       "type": "dart",
       "program": "lib/main.dart",
-      "args": ["--dart-define=FLAVOR=main"]
+      "args": ["--flavor", "prod"]
     },
     {
-      "name": "dropchat (main • release)",
+      "name": "dropchat (prod • release)",
       "request": "launch",
       "type": "dart",
       "flutterMode": "release",
       "program": "lib/main.dart",
-      "args": ["--dart-define=FLAVOR=main"]
+      "args": ["--flavor", "prod"]
     }
   ]
 }
