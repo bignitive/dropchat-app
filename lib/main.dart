@@ -29,6 +29,11 @@ void main() async {
   localeManager.hydrate();
   await AppInfo.load();
 
+  // Must follow AppInfo.load: the flavor is read off the applicationId, which
+  // is what decides between test and live ad units. Nothing requests an ad
+  // before this point — AdService starts on the splash, one frame later.
+  AppConfig.init(AppInfo.packageName);
+
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,

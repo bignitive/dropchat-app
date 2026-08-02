@@ -7,18 +7,41 @@ numbers not in your contacts — without saving them first.
 
 ```bash
 flutter pub get
-flutter run --dart-define=FLAVOR=dev     # Google test ad units
-flutter run --dart-define=FLAVOR=main    # production ad units
+flutter run --flavor dev                        # Google test ad units
+flutter build appbundle --release --flavor prod # live ad units
 ```
-
-The flavor defaults to `dev`, so a plain `flutter run` never serves live ads.
-Release builds must pass `--dart-define=FLAVOR=main`.
 
 ```bash
 flutter analyze
 flutter test
-flutter build appbundle --dart-define=FLAVOR=main
 ```
+
+### Flavors
+
+Two Android product flavors, declared in `android/app/build.gradle.kts`:
+
+| Flavor | applicationId | Launcher name | Ad units |
+|---|---|---|---|
+| `prod` | `com.bignitive.dropchat` | DropChat | live |
+| `dev` | `com.bignitive.dropchat.dev` | DropChat Dev | Google test |
+
+They install side by side, so a dev build never overwrites your production one.
+
+**The applicationId is the single source of truth.** `AppConfig.init()` reads it
+back at startup and derives the flavor from the `.dev` suffix, so the ad unit
+IDs cannot disagree with the artifact they ship in. This deliberately replaces
+an earlier `--dart-define=FLAVOR` switch: a dart-define is independent of
+`--flavor`, so `flutter build --flavor prod` alone used to produce a
+production-signed bundle serving Google's *test* ad units.
+
+Two things worth knowing:
+
+- The production flavor is **`prod`, not `main`** — Android reserves `main` for
+  the `src/main` source set, and AGP fails configuration with
+  *"Multiple entries with same key: main=[]"* if a flavor uses that name.
+- `--flavor` is an Android concept, so `flutter test` and desktop builds have no
+  flavor. `AppConfig` falls back to `dev` when uninitialised, which costs an
+  impression rather than risking a live ad from an unidentified build.
 
 Release signing reads `android/key.properties`. Without it the release build
 falls back to the debug keystore rather than failing.

@@ -16,6 +16,10 @@ class AppInfo {
 
   static String get appName => _info?.appName ?? 'DropChat';
 
+  /// The running applicationId, e.g. `com.bignitive.dropchat.dev`.
+  /// [AppConfig.init] derives the build flavor from this.
+  static String get packageName => _info?.packageName ?? '';
+
   /// e.g. `1.0.4`
   static String get version => _info?.version ?? '';
 
